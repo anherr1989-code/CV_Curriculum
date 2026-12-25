@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angel Herrera — Datos que explican. Código que resuelve.</title>
+  <meta name="description" content="Angel Herrera, especialista en analítica y desarrollo. Google Analytics, SEO técnico con Semrush, desarrollo web (HTML, CSS, JavaScript) y automatización con n8n y Python.">
+  <meta name="author" content="Angel Herrera">
+  <meta name="theme-color" content="#070f19">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Angel Herrera — Datos que explican. Código que resuelve.">
+  <meta property="og:description" content="Analítica, SEO técnico, desarrollo web y automatización. Formación certificada de Google, Semrush y n8n Academy.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Angel Herrera">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Angel Herrera — Datos que explican. Código que resuelve.">
+  <meta name="twitter:description" content="Analítica, SEO técnico, desarrollo web y automatización. Formación certificada de Google, Semrush y n8n Academy.">
+  <meta name="twitter:image" content="assets/og-image.png">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <noscript>
+    <style>
+      .carousel-stage { height: auto; display: grid; gap: 12px; perspective: none; }
+      .cert-card {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        transform: none !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      .carousel-controls, .carousel-hint, .filter-bar { display: none; }
+      .reveal, .hero-copy > *, .hero-visual { opacity: 1 !important; transform: none !important; translate: none !important; }
+    </style>
+  </noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Angel Herrera",
+    "jobTitle": "Analítica y Desarrollo",
+    "description": "Especialista en analítica, SEO técnico, desarrollo web y automatización. Formación certificada por Google, Semrush, n8n Academy y Cursa.",
+    "image": "assets/angel-herrera.jpg",
+    "email": "kromiaxlab@proton.me",
+    "worksFor": { "@type": "Organization", "name": "Kromiax", "url": "https://web.kromiax.workers.dev/" },
+    "knowsAbout": ["Google Analytics", "SEO técnico", "Semrush", "Desarrollo web", "HTML", "CSS", "JavaScript", "Automatización", "n8n", "Python", "Linux"],
+    "hasCredential": [
+      { "@type": "EducationalOccupationalCredential", "name": "Google Analytics", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "Google" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Technical SEO and AI Search Essentials with Semrush", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "Semrush" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Insignia de HTML", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "Google" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Insignia de CSS", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "Google" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Insignia de JavaScript", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "Google" } },
+      { "@type": "EducationalOccupationalCredential", "name": "HTML y CSS para la creación de Websites", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "Cursa" } },
+      { "@type": "EducationalOccupationalCredential", "name": "n8n Quickstart", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "n8n Academy" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Programación Python desde cero", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "Cursa" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Linux desde cero", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "Cursa" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Curso de inglés para principiantes", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "Cursa" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- ===== WebGL stage ===== -->
+  <canvas id="scene" class="scene" aria-hidden="true"></canvas>
+  <div class="scene-veil" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Angel Herrera, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+            <path d="M20 3 35 32H5L20 3Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M20 3v29M5 32h30" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" opacity=".45"/>
+          </svg>
+          <span class="brand-initials">AH</span>
+        </span>
+        <span class="brand-text">
+          Angel Herrera
+          <span class="brand-sub">Analítica &amp; Desarrollo</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="#sobre-mi">Sobre mí</a>
+        <a class="nav-link" href="#servicios">Servicios</a>
+        <a class="nav-link" href="#certificaciones">Certificaciones</a>
+        <a class="nav-link" href="#caso">Caso</a>
+        <a class="nav-link" href="#proceso">Proceso</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="#contacto">Hablemos</a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="inicio">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="status" data-depth="6">
+            <span class="status-dot" aria-hidden="true"></span>
+            Disponible para proyectos remotos
+          </p>
+
+          <p class="eyebrow" data-depth="8">Analítica &amp; Desarrollo · Kromiax</p>
+
+          <h1 class="hero-title">
+            <span class="line" data-depth="10">Datos que explican.</span>
+            <span class="line accent" data-depth="16">Código que resuelve.</span>
+          </h1>
+
+          <p class="hero-lead" data-depth="5">
+            Soy Angel Herrera. Ayudo a marcas y equipos a medir lo que importa,
+            ganar visibilidad en buscadores y automatizar el trabajo repetitivo con
+            web, datos y flujos de IA.
+          </p>
+
+          <div class="hero-actions" data-depth="4">
+            <a class="btn btn-primary" href="#contacto">
+              Cuéntame tu proyecto
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#certificaciones">Ver certificaciones</a>
+          </div>
+
+          <ul class="hero-facts" data-depth="3">
+            <li><strong>10</strong><span>certificaciones</span></li>
+            <li><strong>4</strong><span>disciplinas</span></li>
+            <li><strong>100%</strong><span>remoto</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-stage" data-tilt="10">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <figure class="portrait-card">
+              <div class="portrait-media">
+                <picture>
+                  <source srcset="assets/angel-herrera.webp" type="image/webp">
+                  <img src="assets/angel-herrera.jpg" alt="Retrato profesional de Angel Herrera" width="880" height="1100" fetchpriority="high">
+                </picture>
+                <div class="portrait-shade" aria-hidden="true"></div>
+              </div>
+              <figcaption class="portrait-caption">
+                <span class="portrait-name">Angel Herrera</span>
+                <span class="portrait-role">Analítica &amp; Desarrollo</span>
+              </figcaption>
+              <div class="float-chip chip-a" aria-hidden="true">
+                <span class="chip-dot"></span> Google Analytics
+              </div>
+              <div class="float-chip chip-b" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg>
+                10 certificaciones
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#sobre-mi" aria-label="Bajar a la sección Sobre mí">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span class="scroll-cue-text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ===== Marquee ===== -->
+    <div class="marquee" aria-label="Herramientas y tecnologías">
+      <div class="marquee-track">
+        <span>Google Analytics</span><i aria-hidden="true"></i>
+        <span>Semrush</span><i aria-hidden="true"></i>
+        <span>n8n</span><i aria-hidden="true"></i>
+        <span>HTML</span><i aria-hidden="true"></i>
+        <span>CSS</span><i aria-hidden="true"></i>
+        <span>JavaScript</span><i aria-hidden="true"></i>
+        <span>Python</span><i aria-hidden="true"></i>
+        <span>Linux</span><i aria-hidden="true"></i>
+        <span>SEO técnico</span><i aria-hidden="true"></i>
+        <span>Automatización</span><i aria-hidden="true"></i>
+      </div>
+      <div class="marquee-track" aria-hidden="true">
+        <span>Google Analytics</span><i></i>
+        <span>Semrush</span><i></i>
+        <span>n8n</span><i></i>
+        <span>HTML</span><i></i>
+        <span>CSS</span><i></i>
+        <span>JavaScript</span><i></i>
+        <span>Python</span><i></i>
+        <span>Linux</span><i></i>
+        <span>SEO técnico</span><i></i>
+        <span>Automatización</span><i></i>
+      </div>
+    </div>
+
+    <!-- ===== Sobre mí ===== -->
+    <section class="section" id="sobre-mi">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">01 — Sobre mí</p>
+          <h2 class="section-title reveal" style="--d:.05s">Pienso en datos, <span class="accent">construyo en código.</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-left">
+            <div class="now-card reveal" style="--d:.1s">
+              <span class="now-label">Ahora</span>
+              <p>Analítica &amp; Desarrollo en <a href="https://web.kromiax.workers.dev/" target="_blank" rel="noopener">Kromiax<span class="ext" aria-hidden="true">↗</span></a></p>
+              <span class="now-meta">Remoto · América y Europa</span>
+            </div>
+
+            <div class="about-stat reveal" style="--d:.16s">
+              <span class="about-stat-num">100%</span>
+              <span class="about-stat-label">del trabajo documentado y medible</span>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <p class="lead-paragraph reveal">
+              Soy Angel Herrera, especialista en analítica y desarrollo web. Mi trabajo está
+              en el punto donde se cruzan los datos, el código y la automatización: hago que
+              una web no solo se vea bien, sino que se pueda medir, encontrar y mejorar.
+            </p>
+            <p class="reveal" style="--d:.06s">
+              En Kromiax cubro la analítica y el desarrollo de los proyectos. Eso me ha enseñado
+              a moverme entre lo técnico y lo estratégico: configurar una medición que aporte
+              respuestas, auditar un sitio con criterio de SEO técnico y construir páginas
+              rápidas, limpias y fáciles de mantener.
+            </p>
+            <p class="reveal" style="--d:.12s">
+              Trabajo con formación certificada de Google, Semrush, n8n Academy y Cursa, y con una idea
+              sencilla: si no se puede explicar, medir y mantener, no está terminado.
+            </p>
+          </div>
+        </div>
+
+        <div class="principles">
+          <article class="principle reveal" data-tilt="5">
+            <span class="principle-num">01</span>
+            <h3>Datos antes que opiniones</h3>
+            <p>Defino el punto de partida y los KPIs antes de tocar una línea de código.</p>
+          </article>
+          <article class="principle reveal" style="--d:.07s" data-tilt="5">
+            <span class="principle-num">02</span>
+            <h3>Claridad técnica</h3>
+            <p>Webs semánticas, rápidas y mantenibles. Sin dependencias innecesarias.</p>
+          </article>
+          <article class="principle reveal" style="--d:.14s" data-tilt="5">
+            <span class="principle-num">03</span>
+            <h3>Automatizar lo repetitivo</h3>
+            <p>Flujos con n8n y scripts en Python para liberar tiempo del trabajo que no aporta.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Servicios ===== -->
+    <section class="section section-alt" id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">02 — Servicios</p>
+          <h2 class="section-title reveal" style="--d:.05s">Lo que puedo hacer por tu proyecto</h2>
+          <p class="section-sub reveal" style="--d:.1s">
+            Cuatro disciplinas que trabajan juntas: medir, posicionar, construir y automatizar.
+            Puedes contratarlas por separado o como un sistema completo.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal" data-tilt="7">
+            <span class="service-num">01</span>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v2M12 11v7M17 6v12"/></svg>
+            </span>
+            <h3>Analítica &amp; medición</h3>
+            <p>Configuro la medición para que sepas qué funciona, qué no y por qué. Menos informes bonitos, más respuestas útiles.</p>
+            <ul class="service-tags" aria-label="Herramientas de analítica">
+              <li>Google Analytics</li><li>Search Console</li><li>Eventos y conversiones</li><li>Dashboards</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal" style="--d:.06s" data-tilt="7">
+            <span class="service-num">02</span>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/><path d="M8 13v-2M11 13V8M14 13v-4"/></svg>
+            </span>
+            <h3>SEO técnico</h3>
+            <p>Audito y corrijo lo que impide que Google entienda y valore tu web: indexación, arquitectura, velocidad y datos estructurados.</p>
+            <ul class="service-tags" aria-label="Herramientas de SEO">
+              <li>Semrush</li><li>Core Web Vitals</li><li>Datos estructurados</li><li>Indexación</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal" style="--d:.12s" data-tilt="7">
+            <span class="service-num">03</span>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/><path d="M13 5l-2 14"/></svg>
+            </span>
+            <h3>Desarrollo web</h3>
+            <p>Construyo webs rápidas, limpias y fáciles de mantener. Código propio, sin plantillas pesadas ni deuda técnica innecesaria.</p>
+            <ul class="service-tags" aria-label="Tecnologías de desarrollo">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal" style="--d:.18s" data-tilt="7">
+            <span class="service-num">04</span>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7 6h10"/></svg>
+            </span>
+            <h3>Automatización &amp; IA</h3>
+            <p>Conecto herramientas y quito de en medio las tareas repetitivas. Flujos que trabajan solos y liberan tiempo para lo importante.</p>
+            <ul class="service-tags" aria-label="Herramientas de automatización">
+              <li>n8n</li><li>Python</li><li>Linux</li><li>APIs</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="services-note reveal">
+          ¿No sabes por dónde empezar? <a href="#contacto">Te ayudo a priorizar</a> según el impacto real.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Certificaciones (3D carousel) ===== -->
+    <section class="section" id="certificaciones">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">03 — Certificaciones</p>
+          <h2 class="section-title reveal" style="--d:.05s">Formación que respalda el trabajo</h2>
+          <p class="section-sub reveal" style="--d:.1s">
+            Diez certificaciones verificables en analítica, SEO técnico, desarrollo,
+            automatización e idiomas, emitidas por Google, Semrush, n8n Academy y Cursa.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filtrar certificaciones">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Todas <span>10</span></button>
+          <button class="filter-btn" type="button" data-filter="analytics" aria-pressed="false">Analítica &amp; SEO <span>2</span></button>
+          <button class="filter-btn" type="button" data-filter="dev" aria-pressed="false">Desarrollo <span>4</span></button>
+          <button class="filter-btn" type="button" data-filter="automation" aria-pressed="false">Automatización <span>3</span></button>
+          <button class="filter-btn" type="button" data-filter="lang" aria-pressed="false">Idiomas <span>1</span></button>
+        </div>
+
+        <div class="carousel-wrap reveal" style="--d:.12s">
+          <p class="cert-count" id="cert-count" aria-live="polite">Mostrando 10 certificaciones</p>
+
+          <div class="carousel" id="cert-carousel" data-carousel role="group" aria-roledescription="carrusel" aria-label="Certificaciones" tabindex="0">
+            <div class="carousel-stage" data-stage>
+              <article class="cert-card" data-cert data-cat="analytics">
+                <span class="cert-logo" data-brand="google" aria-hidden="true">G</span>
+                <div class="cert-body">
+                  <h3>Google Analytics</h3>
+                  <p class="cert-meta"><span>Google</span><span aria-hidden="true">·</span><span>Analítica &amp; SEO</span></p>
+                </div>
+                <span class="cert-index" aria-hidden="true">01</span>
+              </article>
+
+              <article class="cert-card" data-cert data-cat="analytics">
+                <span class="cert-logo" data-brand="semrush" aria-hidden="true">S</span>
+                <div class="cert-body">
+                  <h3 lang="en">Technical SEO and AI Search Essentials with Semrush</h3>
+                  <p class="cert-meta"><span>Semrush</span><span aria-hidden="true">·</span><span>Analítica &amp; SEO</span></p>
+                </div>
+                <span class="cert-index" aria-hidden="true">02</span>
+              </article>
+
+              <article class="cert-card" data-cert data-cat="dev">
+                <span class="cert-logo" data-brand="google" aria-hidden="true">G</span>
+                <div class="cert-body">
+                  <h3>Insignia de HTML</h3>
+                  <p class="cert-meta"><span>Google</span><span aria-hidden="true">·</span><span>Desarrollo</span></p>
+                </div>
+                <span class="cert-index" aria-hidden="true">03</span>
+              </article>
+
+              <article class="cert-card" data-cert data-cat="dev">
+                <span class="cert-logo" data-brand="google" aria-hidden="true">G</span>
+                <div class="cert-body">
+                  <h3>Insignia de CSS</h3>
+                  <p class="cert-meta"><span>Google</span><span aria-hidden="true">·</span><span>Desarrollo</span></p>
+                </div>
+                <span class="cert-index" aria-hidden="true">04</span>
+              </article>
+
+              <article class="cert-card" data-cert data-cat="dev">
+                <span class="cert-logo" data-brand="google" aria-hidden="true">G</span>
+                <div class="cert-body">
+                  <h3>Insignia de JavaScript</h3>
+                  <p class="cert-meta"><span>Google</span><span aria-hidden="true">·</span><span>Desarrollo</span></p>
+                </div>
+                <span class="cert-index" aria-hidden="true">05</span>
+              </article>
+
+              <article class="cert-card" data-cert data-cat="dev">
+                <span class="cert-logo" data-brand="cursa" aria-hidden="true">C</span>
+                <div class="cert-body">
+                  <h3>HTML y CSS para la creación de Websites</h3>
+                  <p class="cert-meta"><span>Cursa</span><span aria-hidden="true">·</span><span>Desarrollo</span></p>
+                </div>
+                <span class="cert-index" aria-hidden="true">06</span>
+              </article>
+
+              <article class="cert-card" data-cert data-cat="automation">
+                <span class="cert-logo" data-brand="n8n" aria-hidden="true">n8n</span>
+                <div class="cert-body">
+                  <h3>n8n Quickstart</h3>
+                  <p class="cert-meta"><span>n8n Academy</span><span aria-hidden="true">·</span><span>Automatización</span></p>
+                </div>
+                <span class="cert-index" aria-hidden="true">07</span>
+              </article>
+
+              <article class="cert-card" data-cert data-cat="automation">
+                <span class="cert-logo" data-brand="cursa" aria-hidden="true">C</span>
+                <div class="cert-body">
+                  <h3>Programación Python desde cero</h3>
+                  <p class="cert-meta"><span>Cursa</span><span aria-hidden="true">·</span><span>Automatización</span></p>
+                </div>
+                <span class="cert-index" aria-hidden="true">08</span>
+              </article>
+
+              <article class="cert-card" data-cert data-cat="automation">
+                <span class="cert-logo" data-brand="cursa" aria-hidden="true">C</span>
+                <div class="cert-body">
+                  <h3>Linux desde cero</h3>
+                  <p class="cert-meta"><span>Cursa</span><span aria-hidden="true">·</span><span>Automatización</span></p>
+                </div>
+                <span class="cert-index" aria-hidden="true">09</span>
+              </article>
+
+              <article class="cert-card" data-cert data-cat="lang">
+                <span class="cert-logo" data-brand="cursa" aria-hidden="true">C</span>
+                <div class="cert-body">
+                  <h3>Curso de inglés para principiantes</h3>
+                  <p class="cert-meta"><span>Cursa</span><span aria-hidden="true">·</span><span>Idiomas</span></p>
+                </div>
+                <span class="cert-index" aria-hidden="true">10</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="carousel-btn" type="button" data-carousel-prev aria-label="Certificación anterior">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <p class="carousel-status" aria-hidden="true"><span data-carousel-current>01</span> <i>/</i> <span data-carousel-total>10</span></p>
+            <button class="carousel-btn" type="button" data-carousel-next aria-label="Certificación siguiente">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="carousel-hint">Arrastra, usa las flechas o el teclado</p>
+        </div>
+
+        <p class="cert-note reveal">Los títulos se muestran tal como los emite cada plataforma.</p>
+      </div>
+    </section>
+
+    <!-- ===== Caso ===== -->
+    <section class="section section-alt" id="caso">
+      <div class="container">
+        <div class="case-card">
+          <div class="case-media reveal">
+            <div class="browser">
+              <div class="browser-bar">
+                <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="browser-url">web.kromiax.workers.dev</span>
+              </div>
+              <div class="browser-screen">
+                <img src="assets/kromiax-preview.webp" alt="Vista previa del sitio web de Kromiax" width="1200" height="833" loading="lazy">
+              </div>
+              <div class="browser-glow" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="case-content">
+            <p class="kicker reveal">04 — Caso</p>
+            <h2 class="section-title reveal" style="--d:.05s">Kromiax: una web que se explica y se mide.</h2>
+            <p class="reveal" style="--d:.1s">
+              Sitio de una agencia de marketing digital con asistente de IA integrado.
+              Mi trabajo: desarrollo web y analítica, dentro de un equipo de tres especialistas.
+            </p>
+
+            <ul class="case-list">
+              <li class="reveal" style="--d:.14s">Web corporativa con asistente IA que responde en 5 idiomas, 24/7.</li>
+              <li class="reveal" style="--d:.18s">Estructura de servicios, equipo y captación orientada a conversión.</li>
+              <li class="reveal" style="--d:.22s">Capa de analítica para entender el recorrido del visitante y medir el interés.</li>
+            </ul>
+
+            <div class="case-chips reveal" style="--d:.26s">
+              <span>5 idiomas</span><span>IA 24/7</span><span>Desarrollo + analítica</span>
+            </div>
+
+            <a class="case-link reveal" style="--d:.3s" href="https://web.kromiax.workers.dev/" target="_blank" rel="noopener">
+              Ver el sitio en vivo
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Proceso ===== -->
+    <section class="section" id="proceso">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">05 — Proceso</p>
+          <h2 class="section-title reveal" style="--d:.05s">Un método claro, sin cajas negras</h2>
+          <p class="section-sub reveal" style="--d:.1s">
+            Sabes qué se va a hacer, cuándo y cómo se va a medir. Sin sorpresas y sin jerga innecesaria.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Diagnóstico</h3>
+            <p>Reviso tu web, tu medición y tus objetivos. Identifico qué frena el rendimiento y qué merece la pena arreglar primero.</p>
+          </article>
+          <article class="step reveal" style="--d:.07s">
+            <span class="step-num">02</span>
+            <h3>Plan</h3>
+            <p>Acordamos alcance, KPIs y prioridades. Sin propuestas genéricas: acciones concretas y medibles.</p>
+          </article>
+          <article class="step reveal" style="--d:.14s">
+            <span class="step-num">03</span>
+            <h3>Ejecución</h3>
+            <p>Implemento desarrollo, SEO técnico y automatización con entregables claros y documentados.</p>
+          </article>
+          <article class="step reveal" style="--d:.21s">
+            <span class="step-num">04</span>
+            <h3>Medición</h3>
+            <p>Comparamos antes y después, reviso los datos y ajusto lo que haga falta. La mejora se demuestra.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <p class="kicker reveal">06 — Preguntas</p>
+          <h2 class="section-title reveal" style="--d:.05s">Antes de escribirme</h2>
+          <p class="section-sub reveal" style="--d:.1s">
+            Si tu duda no está aquí, cuéntamela en el formulario. Respondo personalmente.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>¿Trabajas solo en remoto?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Sí. Trabajo en remoto con clientes de América y Europa, coordinando por videollamada y correo. Todo el proceso queda documentado.</p></div>
+          </details>
+          <details class="faq-item reveal" style="--d:.05s">
+            <summary>¿Qué necesitas para empezar?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Una llamada breve para entender el negocio y acceso a tu web y a tu analítica. Con eso puedo darte un diagnóstico inicial y una propuesta de alcance.</p></div>
+          </details>
+          <details class="faq-item reveal" style="--d:.1s">
+            <summary>¿Puedo contratar solo una parte?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Sí. Puedes contratar una auditoría de SEO técnico, una configuración de analítica o una landing page por separado. Lo importante es que cada pieza sume.</p></div>
+          </details>
+          <details class="faq-item reveal" style="--d:.15s">
+            <summary>¿Cómo se mide el resultado?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Con los KPIs que acordemos: conversiones, tráfico cualificado, visibilidad, velocidad de carga o tiempo ahorrado con automatizaciones. Nada de métricas de vanidad.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contacto ===== -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <p class="kicker reveal">07 — Contacto</p>
+            <h2 class="section-title reveal" style="--d:.05s">¿Construimos algo que se pueda medir?</h2>
+            <p class="reveal" style="--d:.1s">
+              Cuéntame qué tienes en mente. Si necesitas claridad sobre tus datos,
+              una web que rinda o automatizar parte de tu operación, te digo por dónde empezar.
+            </p>
+
+            <div class="contact-methods reveal" style="--d:.16s">
+              <div class="contact-method">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </span>
+                <div class="contact-method-body">
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:kromiaxlab@proton.me">kromiaxlab@proton.me</a>
+                </div>
+                <button class="copy-btn" id="copy-email" type="button" data-email="kromiaxlab@proton.me" aria-label="Copiar dirección de correo">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                </button>
+              </div>
+
+              <div class="contact-method">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                </span>
+                <div class="contact-method-body">
+                  <span class="contact-label">Dónde</span>
+                  <p>Remoto · América y Europa</p>
+                </div>
+              </div>
+
+              <div class="contact-method">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+                </span>
+                <div class="contact-method-body">
+                  <span class="contact-label">Actualmente</span>
+                  <p><a href="https://web.kromiax.workers.dev/" target="_blank" rel="noopener">Analítica &amp; Desarrollo en Kromiax ↗</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form" style="--d:.14s" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Nombre</label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="need">¿Qué necesitas?</label>
+              <select id="need" name="need" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option>Analítica y medición</option>
+                <option>SEO técnico</option>
+                <option>Desarrollo web</option>
+                <option>Automatización con n8n</option>
+                <option>Todavía no lo tengo claro</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" rows="4" placeholder="Cuéntame brevemente tu proyecto, tu web actual y qué te gustaría conseguir." required></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">
+              Enviar mensaje
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+
+            <p class="form-note">
+              Este formulario abre tu cliente de correo con el mensaje listo. También puedes
+              escribir directo a <a href="mailto:kromiaxlab@proton.me">kromiaxlab@proton.me</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true">
+                <path d="M20 3 35 32H5L20 3Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M20 3v29M5 32h30" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".45"/>
+              </svg>
+              <span class="brand-initials">AH</span>
+            </span>
+            <span class="brand-text">Angel Herrera<span class="brand-sub">Analítica &amp; Desarrollo</span></span>
+          </a>
+          <p>Datos, código y automatización para que tu web se entienda, se encuentre y funcione sola.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Navegación del pie">
+          <h2>Navegación</h2>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#certificaciones">Certificaciones</a>
+          <a href="#caso">Caso Kromiax</a>
+          <a href="#contacto">Contacto</a>
+          <a href="classic/index.html">Versión clásica ↗</a>
+        </nav>
+
+        <div class="footer-contact">
+          <h2>Contacto</h2>
+          <a href="mailto:kromiaxlab@proton.me">kromiaxlab@proton.me</a>
+          <a href="https://web.kromiax.workers.dev/" target="_blank" rel="noopener">Kromiax ↗</a>
+          <p>Remoto · América y Europa</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Angel Herrera. Todos los derechos reservados.</p>
+        <p>HTML, CSS y Three.js. Sin frameworks.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+  <script type="module" src="scene.js"></script>
+</body>
+</html>

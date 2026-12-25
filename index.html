@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Fallas Eléctricas — cortes de luz en Egipto</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      color-scheme: light;
+      --bg: #f5f6f2;
+      --surface: #fff;
+      --surface-2: #f0f2ed;
+      --ink: #1d2925;
+      --muted: #78827d;
+      --line: #e7eae4;
+      --green: #245e4b;
+      --green-2: #dcebe3;
+      --lime: #d9f36a;
+      --red: #c65a43;
+      --red-soft: #fae9e3;
+      --amber: #d39a43;
+      --shadow: 0 18px 55px rgba(37, 54, 45, .07);
+      --font: "DM Sans", sans-serif;
+      --display: "Manrope", sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #151c19;
+      --surface: #202a25;
+      --surface-2: #29352f;
+      --ink: #edf2ed;
+      --muted: #a0aca4;
+      --line: #35423b;
+      --green: #a0d4b8;
+      --green-2: #31483d;
+      --lime: #d9f36a;
+      --red: #f28d73;
+      --red-soft: #4a302c;
+      --amber: #edbd6c;
+      --shadow: 0 18px 55px rgba(0, 0, 0, .18);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.5 var(--font);
+      transition: background .2s, color .2s;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    .shell { max-width: 1440px; margin: auto; padding: 0 56px 56px; }
+    .topbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 6;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(16px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--green);
+      color: #fff;
+    }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .brand-name { font: 800 15px/1.1 var(--display); letter-spacing: -.5px; }
+    .brand-sub { display: block; color: var(--muted); font-size: 10px; margin-top: 4px; letter-spacing: .2px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button, .language-select {
+      height: 40px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 12px;
+      color: var(--ink);
+    }
+    .icon-button { width: 42px; display: grid; place-items: center; cursor: pointer; }
+    .icon-button svg { width: 17px; height: 17px; }
+    .language-wrap { position: relative; }
+    .language-select { padding: 0 34px 0 13px; appearance: none; cursor: pointer; min-width: 132px; }
+    .language-wrap:after {
+      content: ""; position: absolute; right: 14px; top: 16px; width: 7px; height: 7px;
+      border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg);
+      pointer-events: none;
+    }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 32px;
+      overflow: hidden;
+      padding: 39px 42px;
+      margin: 28px 0 22px;
+      border-radius: 24px;
+      color: #fff;
+      background: linear-gradient(115deg, #17392f 0%, #245e4b 72%, #32785b 100%);
+      box-shadow: 0 20px 50px rgba(28, 69, 52, .16);
+    }
+    .hero:after { content: ""; position: absolute; z-index: -1; width: 360px; height: 360px; right: 8%; top: -220px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; box-shadow: 0 0 0 38px rgba(255,255,255,.035), 0 0 0 78px rgba(255,255,255,.025); }
+    .eyebrow {
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+    .eyebrow:before { content: ""; width: 18px; height: 2px; background: currentColor; }
+    h1 { margin: 0; font: 800 clamp(30px, 3.2vw, 44px)/1.12 var(--display); letter-spacing: -2px; }
+    .hero-copy { margin: 11px 0 0; color: rgba(255,255,255,.76); font-size: 14px; max-width: 520px; }
+    .report-button {
+      background: var(--green);
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      min-height: 47px;
+      padding: 0 19px;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .15s, opacity .15s;
+      white-space: nowrap;
+    }
+    .report-button:hover { transform: translateY(-1px); opacity: .94; }
+    .report-button svg { width: 16px; height: 16px; }
+    .hero .report-button { background: var(--lime); color: #1d2925; box-shadow: 0 5px 16px rgba(0,0,0,.1); }
+    .hero > * { position: relative; z-index: 1; }
+    .dashboard { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 20px; align-items: start; }
+    .map-card, .side-card, .stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+    .map-card { overflow: hidden; }
+    .map-head {
+      height: 76px;
+      padding: 0 23px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .map-title { font: 700 15px var(--display); letter-spacing: -.3px; }
+    .map-caption { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .live-badge {
+      display: inline-flex; gap: 7px; align-items: center; color: var(--green);
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px;
+      background: var(--green-2); padding: 8px 11px; border-radius: 20px;
+    }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ca678; box-shadow: 0 0 0 3px rgba(76,166,120,.12); }
+    .map-stage {
+      min-height: 452px;
+      position: relative;
+      overflow: hidden;
+      background-color: #e8eee8;
+      background-image: radial-gradient(rgba(89, 119, 96, .13) .75px, transparent .75px);
+      background-size: 15px 15px;
+    }
+    [data-theme="dark"] .map-stage { background-color: #26352e; background-image: radial-gradient(rgba(180, 203, 185, .11) .75px, transparent .75px); }
+    .map-stage:before, .map-stage:after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .map-stage:before { width: 120%; height: 50px; background: rgba(149, 193, 195, .3); left: -10%; top: -34px; transform: rotate(-1deg); }
+    .map-stage:after { width: 170px; height: 120%; right: 3%; top: 16%; background: rgba(149, 193, 195, .28); transform: rotate(12deg); }
+    .map-label {
+      position: absolute; z-index: 1; font-size: 9px; color: #789087; letter-spacing: 2px;
+      text-transform: uppercase; font-weight: 700; pointer-events: none;
+    }
+    [data-theme="dark"] .map-label { color: #9cafa3; }
+    .label-mediterranean { top: 16px; left: 44%; }
+    .label-redsea { right: 18px; top: 52%; writing-mode: vertical-rl; }
+    .egypt-map { width: 100%; height: 452px; position: relative; z-index: 2; }
+    .map-country { fill: #d8e2d6; stroke: #b6c8ba; stroke-width: 2; }
+    [data-theme="dark"] .map-country { fill: #34483c; stroke: #637a6a; }
+    .map-river { fill: none; stroke: #81b9b1; stroke-width: 4; stroke-linecap: round; opacity: .85; }
+    .map-river-branch { fill: none; stroke: #81b9b1; stroke-width: 2; stroke-linecap: round; opacity: .75; }
+    .map-road { fill: none; stroke: #b5c5b5; stroke-width: 1; stroke-dasharray: 4 5; opacity: .8; }
+    [data-theme="dark"] .map-road { stroke: #6a8071; }
+    .city-name { font: 600 9px var(--font); fill: #60736a; }
+    [data-theme="dark"] .city-name { fill: #c1d0c4; }
+    .map-marker { cursor: pointer; outline: none; }
+    .marker-halo { fill: rgba(198, 90, 67, .18); animation: pulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .marker-core { fill: var(--red); stroke: var(--surface); stroke-width: 2.5; }
+    .marker-count { font: 700 8px var(--font); fill: white; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .map-marker:hover .marker-core, .map-marker:focus .marker-core { stroke: var(--lime); stroke-width: 4; }
+    @keyframes pulse { 0% { transform: scale(.8); opacity: .75; } 80%, 100% { transform: scale(1.7); opacity: 0; } }
+    .map-legend {
+      position: absolute; z-index: 3; left: 18px; bottom: 17px; padding: 10px 13px;
+      border-radius: 11px; background: var(--surface); box-shadow: var(--shadow);
+      color: var(--muted); font-size: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .legend-pin { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+    .map-zoom {
+      position: absolute; z-index: 3; right: 17px; bottom: 17px; display: grid; gap: 5px;
+    }
+    .map-zoom button {
+      width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 9px;
+      background: var(--surface); color: var(--ink); font-size: 18px; cursor: pointer;
+    }
+    .map-zoom button:hover { color: var(--green); }
+    .map-status { min-height: 50px; display: flex; align-items: center; padding: 0 20px; color: var(--muted); font-size: 11px; }
+    .map-status strong { color: var(--ink); font-weight: 600; margin-right: 4px; }
+    .side-column { display: grid; gap: 17px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-card { padding: 16px 15px; box-shadow: none; }
+    .stat-label { color: var(--muted); font-size: 10px; }
+    .stat-number { font: 800 25px/1.25 var(--display); letter-spacing: -.8px; margin-top: 8px; }
+    .stat-note { font-size: 9px; color: var(--muted); margin-top: 2px; }
+    .stat-note .positive { color: #4b9b70; }
+    .side-card { padding: 19px 18px; box-shadow: none; }
+    .side-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .side-heading h2 { font: 700 14px var(--display); letter-spacing: -.3px; margin: 0; }
+    .text-link { border: 0; background: transparent; padding: 3px 0; color: var(--green); font-size: 10px; font-weight: 700; cursor: pointer; }
+    .incident-list { display: grid; }
+    .incident {
+      display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center;
+      padding: 11px 0; border-top: 1px solid var(--line);
+    }
+    .incident:first-child { border-top: 0; padding-top: 3px; }
+    .incident-icon {
+      height: 34px; width: 34px; border-radius: 10px; display: grid; place-items: center;
+      color: var(--red); background: var(--red-soft);
+    }
+    .incident-icon svg { width: 15px; height: 15px; }
+    .incident-city { font-size: 11px; font-weight: 700; }
+    .incident-type { color: var(--muted); font-size: 9px; margin-top: 2px; }
+    .incident-time { color: var(--muted); font-size: 9px; white-space: nowrap; }
+    .empty-state { color: var(--muted); font-size: 11px; text-align: center; padding: 22px 4px; }
+    .community-card {
+      display: flex; gap: 12px; align-items: flex-start; background: var(--green);
+      color: #fff; border-radius: 16px; padding: 17px;
+    }
+    .community-icon { width: 31px; height: 31px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.15); flex: 0 0 auto; }
+    .community-icon svg { width: 16px; height: 16px; }
+    .community-card h3 { font: 700 12px var(--display); margin: 0 0 4px; }
+    .community-card p { margin: 0; font-size: 10px; line-height: 1.5; color: rgba(255,255,255,.75); }
+    .report-section {
+      display: grid;
+      grid-template-columns: minmax(240px, .75fr) minmax(0, 1.3fr);
+      gap: 36px;
+      align-items: start;
+      margin-top: 22px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 100px;
+    }
+    .report-intro .eyebrow { margin-bottom: 12px; color: var(--green); }
+    .report-intro h2 { margin: 0; font: 800 clamp(22px, 2.4vw, 30px)/1.2 var(--display); letter-spacing: -1px; }
+    .report-intro p { margin: 10px 0 0; max-width: 330px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .report-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; align-items: start; }
+    .field { min-width: 0; margin: 0 0 14px; }
+    .field label { display: block; margin-bottom: 7px; font-size: 11px; font-weight: 700; }
+    .field select, .field textarea, .field input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 12px 13px;
+      border-radius: 11px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field select:focus, .field textarea:focus, .field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-2); }
+    .field textarea { resize: vertical; min-height: 88px; }
+    .field-details, .report-submit, .report-note { grid-column: 1 / -1; }
+    .field-hint { color: var(--muted); font-size: 10px; margin-top: 6px; }
+    .report-submit { justify-self: start; }
+    .report-note { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .report-note svg { flex: 0 0 auto; width: 15px; height: 15px; color: var(--green); margin-top: 1px; }
+    .footer { margin-top: 29px; text-align: center; font-size: 10px; color: var(--muted); }
+    .footer span { color: var(--green); }
+
+    .toast {
+      position: fixed; z-index: 20; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+      opacity: 0; pointer-events: none; background: var(--ink); color: var(--surface); padding: 12px 18px;
+      border-radius: 12px; font-size: 12px; box-shadow: var(--shadow); transition: .2s;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    [dir="rtl"] { font-family: var(--font); }
+    [dir="rtl"] .brand-name, [dir="rtl"] h1, [dir="rtl"] .map-title, [dir="rtl"] .side-heading h2, [dir="rtl"] .report-intro h2 { letter-spacing: 0; }
+    [dir="rtl"] .language-select { padding: 0 13px 0 34px; }
+    [dir="rtl"] .language-wrap:after { right: auto; left: 14px; }
+    [dir="rtl"] .eyebrow:before { order: 2; }
+    [dir="rtl"] .map-status strong { margin-right: 0; margin-left: 4px; }
+    [dir="rtl"] .map-legend { left: auto; right: 18px; }
+    [dir="rtl"] .map-zoom { right: auto; left: 17px; }
+    [dir="rtl"] .label-redsea { right: auto; left: 18px; }
+    [dir="rtl"] .hero, [dir="rtl"] .report-section { direction: rtl; }
+    [dir="rtl"] .side-heading, [dir="rtl"] .topbar { direction: rtl; }
+    @media (max-width: 980px) {
+      .shell { padding: 0 28px 40px; }
+      .dashboard { grid-template-columns: minmax(0, 1fr) 305px; gap: 14px; }
+      .map-stage, .egypt-map { height: 410px; min-height: 410px; }
+    }
+    @media (max-width: 760px) {
+      .shell { padding: 0 18px 32px; }
+      .topbar { height: 70px; }
+      .brand-sub { display: none; }
+      .hero { padding: 28px 24px; margin: 21px 0 16px; align-items: start; flex-direction: column; gap: 18px; border-radius: 20px; }
+      h1 { letter-spacing: -1.3px; }
+      .dashboard { grid-template-columns: 1fr; }
+      .side-column { grid-template-columns: 1fr; }
+      .report-section { grid-template-columns: 1fr; gap: 22px; padding: 25px 21px; }
+      .report-intro p { max-width: 520px; }
+      .map-stage, .egypt-map { height: 390px; min-height: 390px; }
+      .stats { order: -1; }
+      .footer { margin-top: 22px; }
+    }
+    @media (max-width: 420px) {
+      .shell { padding-left: 13px; padding-right: 13px; }
+      .top-actions { gap: 6px; }
+      .language-select { min-width: 106px; padding-left: 9px; font-size: 11px; }
+      .language-wrap:after { right: 11px; }
+      .icon-button { width: 38px; height: 38px; }
+      .map-head { padding: 0 15px; }
+      .live-badge { padding: 7px 8px; font-size: 8px; }
+      .map-stage, .egypt-map { height: 350px; min-height: 350px; }
+      .report-form { grid-template-columns: 1fr; }
+      .field-details, .report-submit, .report-note { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Fallas Eléctricas">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.8 5.7 13h5.1l-.5 8.2L18.3 11h-5.2l.1-8.2Z" fill="currentColor"/></svg>
+        </span>
+        <span><span class="brand-name" data-i18n="brand">Fallas Eléctricas</span><span class="brand-sub" data-i18n="brandSub">EGIPTO · INFORMACIÓN COMUNITARIA</span></span>
+      </a>
+      <div class="top-actions">
+        <div class="language-wrap">
+          <select class="language-select" id="language" aria-label="Language">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="ru">Русский</option>
+          </select>
+        </div>
+        <button class="icon-button" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow" data-i18n="eyebrow">CENTRO DE SEGUIMIENTO</div>
+          <h1 data-i18n="headline">La luz, ciudad por ciudad.</h1>
+          <p class="hero-copy" data-i18n="intro">Consulta los cortes eléctricos reportados en Egipto y ayuda a tu comunidad compartiendo una actualización.</p>
+        </div>
+        <button class="report-button" id="openReport">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="reportButton">Reportar un corte</span>
+        </button>
+      </section>
+
+      <section class="dashboard" aria-label="Estado de cortes eléctricos">
+        <article class="map-card">
+          <div class="map-head">
+            <div><div class="map-title" data-i18n="mapTitle">Mapa de incidencias</div><div class="map-caption" data-i18n="mapCaption">Reportes activos por ciudad</div></div>
+            <div class="live-badge"><span class="live-dot"></span><span data-i18n="live">EN VIVO</span></div>
+          </div>
+          <div class="map-stage" id="mapStage">
+            <span class="map-label label-mediterranean" data-i18n="mediterranean">MAR MEDITERRÁNEO</span>
+            <span class="map-label label-redsea" data-i18n="redSea">MAR ROJO</span>
+            <svg class="egypt-map" id="egyptMap" viewBox="0 0 520 510" role="img" aria-label="Mapa de Egipto con cortes eléctricos reportados">
+              <defs>
+                <pattern id="mapTexture" width="38" height="38" patternUnits="userSpaceOnUse">
+                  <path d="M0 19h38M19 0v38" stroke="#9bb19f" stroke-opacity=".14" stroke-width=".7"/>
+                </pattern>
+              </defs>
+              <path class="map-country" d="M91 96 L262 96 L283 103 L296 116 L319 120 L326 137 L343 143 L350 158 L365 165 L405 164 L430 181 L414 202 L395 220 L378 240 L365 255 L354 282 L347 310 L335 338 L326 370 L314 404 L306 444 L294 475 L106 475 L106 136 Z"/>
+              <path d="M91 96 L262 96 L283 103 L296 116 L319 120 L326 137 L343 143 L350 158 L365 165 L405 164 L430 181 L414 202 L395 220 L378 240 L365 255 L354 282 L347 310 L335 338 L326 370 L314 404 L306 444 L294 475 L106 475 L106 136 Z" fill="url(#mapTexture)"/>
+              <path class="map-road" d="M135 152Q194 188 230 220T255 315T250 450M223 185Q275 213 323 230M220 283Q279 300 340 300M229 358Q280 377 320 389"/>
+              <path class="map-river" d="M238 454 C236 418 243 385 239 353 C236 326 236 300 237 274 C238 250 231 226 222 209"/>
+              <path class="map-river-branch" d="M222 209 Q204 189 181 171 M222 209 Q222 185 217 162 M222 209 Q241 185 254 166 M222 209 Q263 195 278 179"/>
+              <text class="city-name" data-city-label="alexandria" x="143" y="130">Alexandria</text>
+              <text class="city-name" data-city-label="cairo" x="257" y="224">Cairo</text>
+              <text class="city-name" data-city-label="suez" x="286" y="210">Suez</text>
+              <text class="city-name" data-city-label="luxor" x="254" y="362">Luxor</text>
+              <text class="city-name" data-city-label="aswan" x="253" y="445">Aswan</text>
+              <g id="mapMarkers"></g>
+            </svg>
+            <div class="map-legend"><span class="legend-pin"></span><span data-i18n="legend">Corte reportado</span></div>
+            <div class="map-zoom" aria-label="Controles del mapa">
+              <button id="zoomIn" aria-label="Acercar">+</button>
+              <button id="zoomOut" aria-label="Alejar">−</button>
+            </div>
+          </div>
+          <div class="map-status"><strong id="activeCount">0</strong><span data-i18n="activeReports">reportes activos en el mapa</span></div>
+        </article>
+
+        <aside class="side-column">
+          <div class="stats">
+            <article class="stat-card"><div class="stat-label" data-i18n="statActive">Cortes activos</div><div class="stat-number" id="statActive">0</div><div class="stat-note" data-i18n="statActiveNote">en todas las ciudades</div></article>
+            <article class="stat-card"><div class="stat-label" data-i18n="statCities">Ciudades afectadas</div><div class="stat-number" id="statCities">0</div><div class="stat-note" data-i18n="statCitiesNote">con reportes recientes</div></article>
+          </div>
+          <article class="side-card">
+            <div class="side-heading"><h2 data-i18n="recentTitle">Reportes recientes</h2><button class="text-link" id="viewAll" data-i18n="viewAll">Ver todos</button></div>
+            <div class="incident-list" id="incidentList"></div>
+          </article>
+          <article class="community-card">
+            <span class="community-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <div><h3 data-i18n="communityTitle">Hecho por la comunidad</h3><p data-i18n="communityText">Cada reporte ayuda a que otras personas estén informadas. Comparte solo información que puedas confirmar.</p></div>
+          </article>
+        </aside>
+      </section>
+
+      <section class="report-section" id="reportSection" aria-labelledby="reportSectionTitle">
+        <div class="report-intro">
+          <div class="eyebrow" data-i18n="reportEyebrow">REPORTE CIUDADANO</div>
+          <h2 id="reportSectionTitle" data-i18n="reportSectionTitle">¿Hay un corte en tu zona?</h2>
+          <p data-i18n="reportSectionCopy">Cuéntanos qué está pasando. Elige la ciudad, indica el tipo de incidencia y añade detalles útiles para tus vecinos.</p>
+        </div>
+        <form class="report-form" id="reportForm">
+          <div class="field"><label for="citySelect" data-i18n="cityLabel">Ciudad</label><select id="citySelect" required></select></div>
+          <div class="field"><label for="issueSelect" data-i18n="issueLabel">Situación</label><select id="issueSelect" required></select></div>
+          <div class="field field-details"><label for="details" data-i18n="detailsLabel">Detalles (opcional)</label><textarea id="details" maxlength="180" data-i18n-placeholder="detailsPlaceholder" placeholder="Ej.: zona o barrio afectado"></textarea><div class="field-hint" data-i18n="privacyHint">No incluyas información personal.</div></div>
+          <button class="report-button report-submit" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg>
+            <span data-i18n="submitReport">Enviar reporte</span>
+          </button>
+          <p class="report-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+            <span data-i18n="reportSectionNote">Este prototipo guarda los reportes solo en este navegador; no se envían a las autoridades.</span>
+          </p>
+        </form>
+      </section>
+    </main>
+    <footer class="footer" data-i18n="footer">Información comunitaria · No afiliado a proveedores eléctricos <span>·</span> En caso de emergencia, contacta a las autoridades locales.</footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const translations = {
+      es: {
+        brand: "Fallas Eléctricas", brandSub: "EGIPTO · INFORMACIÓN COMUNITARIA", eyebrow: "CENTRO DE SEGUIMIENTO",
+        headline: "La luz, ciudad por ciudad.", intro: "Consulta los cortes eléctricos reportados en Egipto y ayuda a tu comunidad compartiendo una actualización.",
+        reportButton: "Reportar un corte", mapTitle: "Mapa de incidencias", mapCaption: "Cortes ilustrativos por ciudad", live: "DEMO",
+        mediterranean: "MAR MEDITERRÁNEO", redSea: "MAR ROJO", legend: "Corte reportado", activeReports: "reportes activos en el mapa",
+        statActive: "Cortes activos", statActiveNote: "en todas las ciudades", statCities: "Ciudades afectadas", statCitiesNote: "con reportes recientes",
+        recentTitle: "Reportes recientes", viewAll: "Ver todos", communityTitle: "Hecho por la comunidad",
+        reportEyebrow: "REPORTE CIUDADANO", reportSectionTitle: "¿Hay un corte en tu zona?",
+        reportSectionCopy: "Cuéntanos qué está pasando. Elige la ciudad, indica el tipo de incidencia y añade detalles útiles para tus vecinos.",
+        reportSectionNote: "Este prototipo guarda los reportes solo en este navegador; no se envían a las autoridades.",
+        communityText: "Cada reporte ayuda a que otras personas estén informadas. Comparte solo información que puedas confirmar.",
+        footer: 'Demostración: los cortes son de ejemplo; tus reportes solo se guardan en este navegador y no se envían a autoridades. <span>·</span> En caso de emergencia, contacta a los servicios locales.',
+        cityLabel: "Ciudad",
+        issueLabel: "Situación", detailsLabel: "Detalles (opcional)", detailsPlaceholder: "Ej.: zona o barrio afectado",
+        privacyHint: "No incluyas información personal.", submitReport: "Enviar reporte", cityPlaceholder: "Elige una ciudad",
+        issuePowerOut: "Sin electricidad", issuePartial: "Corte parcial", issueRestored: "Servicio restablecido",
+        outage: "Sin electricidad", partial: "Corte parcial", restored: "Restablecido",
+        mins: "min", hours: "h", ago: "hace", justNow: "ahora", empty: "Aún no hay reportes. ¡Sé la primera persona en informar!", saved: "Reporte añadido al mapa. Gracias por ayudar.",
+        zoomHint: "Vista del mapa ajustada", markerAria: "reportes activos en", active: "activo", activePlural: "activos", themeLabel: "Cambiar tema"
+      },
+      en: {
+        brand: "Fallas Eléctricas", brandSub: "EGYPT · COMMUNITY UPDATES", eyebrow: "OUTAGE TRACKER",
+        headline: "Power updates, city by city.", intro: "See electricity outages reported across Egypt and help your community by sharing an update.",
+        reportButton: "Report an outage", mapTitle: "Outage map", mapCaption: "Sample outage reports by city", live: "DEMO",
+        mediterranean: "MEDITERRANEAN SEA", redSea: "RED SEA", legend: "Reported outage", activeReports: "active reports on the map",
+        statActive: "Active outages", statActiveNote: "across all cities", statCities: "Cities affected", statCitiesNote: "with recent reports",
+        recentTitle: "Recent reports", viewAll: "View all", communityTitle: "Community powered",
+        reportEyebrow: "COMMUNITY REPORT", reportSectionTitle: "Is there an outage in your area?",
+        reportSectionCopy: "Tell us what’s happening. Choose your city, select the issue, and add details that may help your neighbors.",
+        reportSectionNote: "This prototype saves reports in this browser only; they are not sent to authorities.",
+        communityText: "Every report helps people stay informed. Please share only information you can confirm.",
+        footer: 'Demo: outage reports are examples; submissions stay in this browser and are not sent to authorities. <span>·</span> In an emergency, contact local services.',
+        cityLabel: "City",
+        issueLabel: "Situation", detailsLabel: "Details (optional)", detailsPlaceholder: "E.g. affected area or neighbourhood",
+        privacyHint: "Please do not include personal information.", submitReport: "Submit report", cityPlaceholder: "Choose a city",
+        issuePowerOut: "Power outage", issuePartial: "Partial outage", issueRestored: "Power restored",
+        outage: "Power outage", partial: "Partial outage", restored: "Restored", ago: "", mins: "min ago", hours: "h ago",
+        justNow: "just now", empty: "No reports yet. Be the first to share an update!", saved: "Report added to the map. Thanks for helping.",
+        zoomHint: "Map view adjusted", markerAria: "active reports in", active: "active", activePlural: "active", themeLabel: "Change theme"
+      },
+      ar: {
+        brand: "بلاغات الكهرباء", brandSub: "مصر · تحديثات المجتمع", eyebrow: "متابعة انقطاع الكهرباء",
+        headline: "تحديثات الكهرباء، مدينةً تلو الأخرى.", intro: "تابع بلاغات انقطاع الكهرباء في مصر وساعد مجتمعك بمشاركة تحديث.",
+        reportButton: "أبلغ عن انقطاع", mapTitle: "خريطة الانقطاعات", mapCaption: "بلاغات توضيحية حسب المدينة", live: "تجريبي",
+        mediterranean: "البحر المتوسط", redSea: "البحر الأحمر", legend: "انقطاع مُبلّغ عنه", activeReports: "بلاغات نشطة على الخريطة",
+        statActive: "انقطاعات نشطة", statActiveNote: "في جميع المدن", statCities: "مدن متأثرة", statCitiesNote: "ببلاغات حديثة",
+        recentTitle: "أحدث البلاغات", viewAll: "عرض الكل", communityTitle: "بمشاركة المجتمع",
+        reportEyebrow: "بلاغ مجتمعي", reportSectionTitle: "هل يوجد انقطاع في منطقتك؟",
+        reportSectionCopy: "أخبرنا بما يحدث. اختر مدينتك وحدد نوع الانقطاع وأضف تفاصيل قد تساعد جيرانك.",
+        reportSectionNote: "يحفظ هذا النموذج التجريبي البلاغات في هذا المتصفح فقط ولا يرسلها إلى السلطات.",
+        communityText: "يساعد كل بلاغ الآخرين على البقاء على اطلاع. يرجى مشاركة المعلومات التي يمكنك التأكد منها فقط.",
+        footer: 'نسخة تجريبية: البلاغات توضيحية، وتُحفظ بلاغاتك في هذا المتصفح فقط ولا تُرسل إلى السلطات. <span>·</span> في حالات الطوارئ، اتصل بخدمات الطوارئ المحلية.',
+        cityLabel: "المدينة",
+        issueLabel: "الحالة", detailsLabel: "التفاصيل (اختياري)", detailsPlaceholder: "مثال: المنطقة أو الحي المتأثر",
+        privacyHint: "لا تُدرج أي معلومات شخصية.", submitReport: "إرسال البلاغ", cityPlaceholder: "اختر مدينة",
+        issuePowerOut: "انقطاع الكهرباء", issuePartial: "انقطاع جزئي", issueRestored: "عودة الكهرباء",
+        outage: "انقطاع الكهرباء", partial: "انقطاع جزئي", restored: "عادت الكهرباء",
+        mins: "دقيقة", hours: "ساعة", ago: "منذ", justNow: "الآن", empty: "لا توجد بلاغات بعد. كن أول من يشارك تحديثًا!",
+        saved: "تمت إضافة البلاغ إلى الخريطة. شكرًا لمساعدتك.", zoomHint: "تم تعديل عرض الخريطة",
+        markerAria: "بلاغات نشطة في", active: "نشط", activePlural: "نشطة", themeLabel: "تغيير المظهر"
+      },
+      fr: {
+        brand: "Fallas Eléctricas", brandSub: "ÉGYPTE · INFOS COMMUNAUTAIRES", eyebrow: "SUIVI DES COUPURES",
+        headline: "L’électricité, ville par ville.", intro: "Consultez les coupures signalées en Égypte et informez votre communauté en partageant une mise à jour.",
+        reportButton: "Signaler une coupure", mapTitle: "Carte des incidents", mapCaption: "Coupures de démonstration par ville", live: "DÉMO",
+        mediterranean: "MER MÉDITERRANÉE", redSea: "MER ROUGE", legend: "Coupure signalée", activeReports: "signalements actifs sur la carte",
+        statActive: "Coupures actives", statActiveNote: "dans toutes les villes", statCities: "Villes touchées", statCitiesNote: "avec des signalements récents",
+        recentTitle: "Signalements récents", viewAll: "Tout voir", communityTitle: "Par la communauté",
+        reportEyebrow: "SIGNALEMENT CITOYEN", reportSectionTitle: "Une coupure dans votre quartier ?",
+        reportSectionCopy: "Décrivez la situation. Choisissez votre ville, indiquez le type de coupure et ajoutez des détails utiles à vos voisins.",
+        reportSectionNote: "Cette démo enregistre les signalements dans ce navigateur uniquement ; ils ne sont pas transmis aux autorités.",
+        communityText: "Chaque signalement aide les autres à rester informés. Ne partagez que des informations que vous pouvez confirmer.",
+        footer: 'Démo : les coupures sont fictives ; vos signalements restent dans ce navigateur et ne sont pas transmis aux autorités. <span>·</span> En cas d’urgence, contactez les services locaux.',
+        cityLabel: "Ville",
+        issueLabel: "Situation", detailsLabel: "Détails (facultatif)", detailsPlaceholder: "Ex. : quartier ou zone touchée",
+        privacyHint: "N’incluez pas d’informations personnelles.", submitReport: "Envoyer le signalement", cityPlaceholder: "Choisir une ville",
+        issuePowerOut: "Coupure d’électricité", issuePartial: "Coupure partielle", issueRestored: "Courant rétabli",
+        outage: "Coupure d’électricité", partial: "Coupure partielle", restored: "Rétabli", ago: "il y a",
+        mins: "min", hours: "h", justNow: "à l’instant", empty: "Aucun signalement. Soyez le premier à partager une mise à jour !",
+        saved: "Signalement ajouté à la carte. Merci de votre aide.", zoomHint: "Vue de la carte ajustée",
+        markerAria: "signalements actifs à", active: "actif", activePlural: "actifs", themeLabel: "Changer de thème"
+      },
+      ru: {
+        brand: "Fallas Eléctricas", brandSub: "ЕГИПЕТ · ОБНОВЛЕНИЯ СООБЩЕСТВА", eyebrow: "МОНИТОРИНГ ОТКЛЮЧЕНИЙ",
+        headline: "Электричество: обновления по городам.", intro: "Смотрите сообщения об отключениях электричества в Египте и делитесь обновлениями с другими.",
+        reportButton: "Сообщить об отключении", mapTitle: "Карта отключений", mapCaption: "Примеры отключений по городам", live: "ДЕМО",
+        mediterranean: "СРЕДИЗЕМНОЕ МОРЕ", redSea: "КРАСНОЕ МОРЕ", legend: "Сообщение об отключении", activeReports: "активных сообщений на карте",
+        statActive: "Активные отключения", statActiveNote: "во всех городах", statCities: "Затронутые города", statCitiesNote: "с новыми сообщениями",
+        recentTitle: "Последние сообщения", viewAll: "Все сообщения", communityTitle: "Сила сообщества",
+        reportEyebrow: "СООБЩЕНИЕ СООБЩЕСТВА", reportSectionTitle: "В вашем районе отключили электричество?",
+        reportSectionCopy: "Расскажите, что произошло. Выберите город, укажите тип отключения и добавьте полезные для соседей детали.",
+        reportSectionNote: "Эта демоверсия сохраняет сообщения только в этом браузере и не отправляет их властям.",
+        communityText: "Каждое сообщение помогает другим быть в курсе. Публикуйте только ту информацию, которую можете подтвердить.",
+        footer: 'Демо: отключения показаны для примера; сообщения хранятся только в этом браузере и не отправляются властям. <span>·</span> В экстренной ситуации обратитесь в местные службы.',
+        cityLabel: "Город",
+        issueLabel: "Ситуация", detailsLabel: "Подробности (необязательно)", detailsPlaceholder: "Например, район или квартал",
+        privacyHint: "Не указывайте личную информацию.", submitReport: "Отправить сообщение", cityPlaceholder: "Выберите город",
+        issuePowerOut: "Нет электричества", issuePartial: "Частичное отключение", issueRestored: "Электричество восстановлено",
+        outage: "Нет электричества", partial: "Частичное отключение", restored: "Восстановлено", ago: "",
+        mins: "мин. назад", hours: "ч. назад", justNow: "только что", empty: "Сообщений пока нет. Будьте первым, кто поделится обновлением!",
+        saved: "Сообщение добавлено на карту. Спасибо за помощь.", zoomHint: "Масштаб карты изменен",
+        markerAria: "активных сообщений: город", active: "активно", activePlural: "активно", themeLabel: "Сменить тему"
+      }
+    };
+
+    const cities = [
+      { id: "cairo", names: { es: "El Cairo", en: "Cairo", ar: "القاهرة", fr: "Le Caire", ru: "Каир" }, x: 254, y: 218 },
+      { id: "alexandria", names: { es: "Alejandría", en: "Alexandria", ar: "الإسكندرية", fr: "Alexandrie", ru: "Александрия" }, x: 155, y: 125 },
+      { id: "giza", names: { es: "Guiza", en: "Giza", ar: "الجيزة", fr: "Gizeh", ru: "Гиза" }, x: 243, y: 230 },
+      { id: "suez", names: { es: "Suez", en: "Suez", ar: "السويس", fr: "Suez", ru: "Суэц" }, x: 310, y: 219 },
+      { id: "luxor", names: { es: "Luxor", en: "Luxor", ar: "الأقصر", fr: "Louxor", ru: "Луксор" }, x: 247, y: 358 },
+      { id: "aswan", names: { es: "Asuán", en: "Aswan", ar: "أسوان", fr: "Assouan", ru: "Асуан" }, x: 243, y: 444 },
+      { id: "hurghada", names: { es: "Hurgada", en: "Hurghada", ar: "الغردقة", fr: "Hourghada", ru: "Хургада" }, x: 315, y: 310 },
+      { id: "mansoura", names: { es: "Mansura", en: "Mansoura", ar: "المنصورة", fr: "Mansourah", ru: "Эль-Мансура" }, x: 246, y: 166 },
+      { id: "assiut", names: { es: "Asiut", en: "Asyut", ar: "أسيوط", fr: "Assiout", ru: "Асьют" }, x: 237, y: 294 },
+      { id: "matruh", names: { es: "Marsa Matruh", en: "Marsa Matruh", ar: "مرسى مطروح", fr: "Marsa Matrouh", ru: "Мерса-Матрух" }, x: 122, y: 167 },
+      { id: "ismailia", names: { es: "Ismailía", en: "Ismailia", ar: "الإسماعيلية", fr: "Ismaïlia", ru: "Исмаилия" }, x: 304, y: 196 },
+      { id: "sharm", names: { es: "Sharm el-Sheij", en: "Sharm El Sheikh", ar: "شرم الشيخ", fr: "Charm el-Cheikh", ru: "Шарм-эш-Шейх" }, x: 377, y: 280 }
+    ];
+    const initialReports = [
+      { id: "demo-1", city: "cairo", type: "outage", createdAt: Date.now() - 8 * 60000, details: "" },
+      { id: "demo-2", city: "alexandria", type: "partial", createdAt: Date.now() - 24 * 60000, details: "" },
+      { id: "demo-3", city: "giza", type: "outage", createdAt: Date.now() - 41 * 60000, details: "" },
+      { id: "demo-4", city: "luxor", type: "partial", createdAt: Date.now() - 75 * 60000, details: "" },
+      { id: "demo-5", city: "suez", type: "outage", createdAt: Date.now() - 115 * 60000, details: "" },
+      { id: "demo-6", city: "hurghada", type: "outage", createdAt: Date.now() - 157 * 60000, details: "" }
+    ];
+    const storageKey = "fallas-electricas-reports-v1";
+    let reports = loadReports();
+    const savedLanguage = localStorage.getItem("fe-language");
+    let language = Object.hasOwn(translations, savedLanguage) ? savedLanguage : "es";
+    let zoom = 1;
+    let expanded = false;
+    let toastTimer;
+
+    function loadReports() {
+      try {
+        const stored = localStorage.getItem(storageKey);
+        if (stored === null) return initialReports;
+        const parsed = JSON.parse(stored);
+        if (!Array.isArray(parsed)) throw new Error("Stored reports have an invalid format");
+        return parsed.filter(item => cities.some(city => city.id === item.city) && ["outage", "partial", "restored"].includes(item.type) && Number.isFinite(item.createdAt));
+      } catch (error) {
+        console.error("Could not load saved outage reports:", error);
+        return initialReports;
+      }
+    }
+    function t(key) { return translations[language][key] || translations.en[key] || key; }
+    function cityName(id) {
+      const city = cities.find(item => item.id === id);
+      return city ? city.names[language] : id;
+    }
+    function typeName(type) { return t(type === "partial" ? "partial" : type === "restored" ? "restored" : "outage"); }
+    function ago(timestamp) {
+      const minutes = Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
+      if (minutes < 1) return t("justNow");
+      if (minutes < 60) return ["es", "fr", "ar"].includes(language) ? `${t("ago")} ${minutes} ${t("mins")}` : `${minutes} ${t("mins")}`;
+      const hours = Math.floor(minutes / 60);
+      return ["es", "fr", "ar"].includes(language) ? `${t("ago")} ${hours} ${t("hours")}` : `${hours} ${t("hours")}`;
+    }
+    function applyLanguage() {
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach(node => { node.innerHTML = t(node.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(node => { node.placeholder = t(node.dataset.i18nPlaceholder); });
+      document.getElementById("language").value = language;
+      document.getElementById("themeToggle").setAttribute("aria-label", t("themeLabel"));
+      document.getElementById("themeToggle").title = t("themeLabel");
+      document.querySelectorAll("[data-city-label]").forEach(node => { node.textContent = cityName(node.dataset.cityLabel); });
+      render();
+      fillFormOptions();
+    }
+    function fillFormOptions() {
+      const citySelect = document.getElementById("citySelect");
+      const issueSelect = document.getElementById("issueSelect");
+      citySelect.innerHTML = `<option value="">${escapeHtml(t("cityPlaceholder"))}</option>` + cities.map(city => `<option value="${city.id}">${escapeHtml(cityName(city.id))}</option>`).join("");
+      issueSelect.innerHTML = `<option value="outage">${escapeHtml(t("issuePowerOut"))}</option><option value="partial">${escapeHtml(t("issuePartial"))}</option><option value="restored">${escapeHtml(t("issueRestored"))}</option>`;
+    }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+    function render() {
+      const active = reports.filter(item => item.type !== "restored");
+      document.getElementById("activeCount").textContent = active.length;
+      document.getElementById("statActive").textContent = active.length;
+      document.getElementById("statCities").textContent = new Set(active.map(item => item.city)).size;
+      const grouped = new Map();
+      active.forEach(item => grouped.set(item.city, (grouped.get(item.city) || 0) + 1));
+      const markers = document.getElementById("mapMarkers");
+      markers.innerHTML = [...grouped.entries()].map(([id, count]) => {
+        const city = cities.find(item => item.id === id);
+        const aria = `${count} ${t("markerAria")} ${cityName(id)}`;
+        return `<g class="map-marker" tabindex="0" role="button" aria-label="${escapeHtml(aria)}" data-city="${id}" transform="translate(${city.x} ${city.y})"><circle class="marker-halo" r="12"/><circle class="marker-core" r="8"/><text class="marker-count" y=".5">${count}</text></g>`;
+      }).join("");
+      markers.querySelectorAll(".map-marker").forEach(marker => {
+        const activate = () => showToast(`${cityName(marker.dataset.city)} · ${grouped.get(marker.dataset.city)} ${t("activePlural")}`);
+        marker.addEventListener("click", activate);
+        marker.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activate(); } });
+      });
+      const sorted = [...reports].sort((a, b) => b.createdAt - a.createdAt);
+      const visible = expanded ? sorted : sorted.slice(0, 5);
+      const list = document.getElementById("incidentList");
+      list.innerHTML = visible.length ? visible.map(item => `<div class="incident"><span class="incident-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.8 5.7 13h5.1l-.5 8.2L18.3 11h-5.2l.1-8.2Z"/></svg></span><div><div class="incident-city">${escapeHtml(cityName(item.city))}</div><div class="incident-type">${escapeHtml(typeName(item.type))}${item.details ? ` · ${escapeHtml(item.details)}` : ""}</div></div><span class="incident-time">${escapeHtml(ago(item.createdAt))}</span></div>`).join("") : `<div class="empty-state">${escapeHtml(t("empty"))}</div>`;
+      const viewAll = document.getElementById("viewAll");
+      viewAll.textContent = expanded ? (language === "es" ? "Ver menos" : language === "fr" ? "Réduire" : language === "ar" ? "عرض أقل" : language === "ru" ? "Свернуть" : "Show less") : t("viewAll");
+      viewAll.hidden = sorted.length <= 5;
+    }
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+    function saveReports() {
+      try { localStorage.setItem(storageKey, JSON.stringify(reports)); }
+      catch (error) { console.error("Could not save outage report:", error); showToast("Could not save this report in your browser."); }
+    }
+    document.getElementById("openReport").addEventListener("click", () => {
+      document.getElementById("reportSection").scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("citySelect").focus({ preventScroll: true });
+    });
+    document.getElementById("reportForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const city = document.getElementById("citySelect").value;
+      const type = document.getElementById("issueSelect").value;
+      const details = document.getElementById("details").value.trim();
+      if (!cities.some(item => item.id === city)) return;
+      if (type === "restored") {
+        reports = reports.filter(item => item.city !== city);
+      }
+      reports.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, city, type, createdAt: Date.now(), details });
+      saveReports();
+      render();
+      document.getElementById("reportForm").reset();
+      showToast(t("saved"));
+    });
+    document.getElementById("language").addEventListener("change", event => {
+      language = event.target.value;
+      localStorage.setItem("fe-language", language);
+      applyLanguage();
+    });
+    const themeIcon = document.getElementById("themeIcon");
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem("fe-theme", theme);
+      themeIcon.innerHTML = theme === "dark"
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+        : '<path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/>';
+    }
+    setTheme(localStorage.getItem("fe-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    document.getElementById("themeToggle").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+    document.getElementById("viewAll").addEventListener("click", () => { expanded = !expanded; render(); });
+    function setZoom(next) {
+      zoom = Math.max(.85, Math.min(1.25, next));
+      document.getElementById("egyptMap").style.transform = `scale(${zoom})`;
+      showToast(t("zoomHint"));
+    }
+    document.getElementById("zoomIn").addEventListener("click", () => setZoom(zoom + .1));
+    document.getElementById("zoomOut").addEventListener("click", () => setZoom(zoom - .1));
+    applyLanguage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="rgba(15,31,51,0.065)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(125,95,54,0.16)"/>
+      <stop offset="100%" stop-color="rgba(125,95,54,0)"/>
+    </radialGradient>
+    <clipPath id="portraitClip">
+      <rect x="796" y="90" width="328" height="450" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="630" fill="#f5f2ec"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="980" cy="150" r="330" fill="url(#glow)"/>
+
+  <rect x="786" y="80" width="348" height="470" rx="26" fill="#0f1f33"/>
+  <image href="angel-herrera.jpg" x="796" y="90" width="328" height="450" preserveAspectRatio="xMidYMin slice" clip-path="url(#portraitClip)"/>
+  <rect x="796" y="90" width="328" height="450" rx="20" fill="none" stroke="#7d5f36" stroke-width="1.5"/>
+
+  <rect x="72" y="92" width="38" height="3" fill="#7d5f36"/>
+  <text x="124" y="99" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="15" fill="#516074" letter-spacing="3">ANALÍTICA &amp; DESARROLLO</text>
+
+  <text x="72" y="197" font-family="'Space Grotesk','DejaVu Sans',sans-serif" font-size="72" font-weight="700" fill="#0f1f33" letter-spacing="-3">ANGEL</text>
+  <text x="72" y="272" font-family="'Space Grotesk','DejaVu Sans',sans-serif" font-size="72" font-weight="700" fill="#7d5f36" letter-spacing="-3">HERRERA</text>
+
+  <text x="74" y="326" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="15" fill="#59687a" letter-spacing="2.5">GOOGLE ANALYTICS · SEMRUSH · N8N · PYTHON</text>
+
+  <line x1="72" y1="365" x2="700" y2="365" stroke="rgba(15,31,51,0.16)" stroke-width="1"/>
+
+  <text x="72" y="425" font-family="'Space Grotesk','DejaVu Sans',sans-serif" font-size="34" fill="#516074" letter-spacing="-0.8">Datos que explican.</text>
+  <text x="72" y="470" font-family="'Space Grotesk','DejaVu Sans',sans-serif" font-size="34" font-weight="600" fill="#0f1f33" letter-spacing="-0.8">Código que resuelve.</text>
+
+  <rect x="72" y="522" width="198" height="34" rx="17" fill="#fffdf9" stroke="rgba(125,95,54,0.45)" stroke-width="1"/>
+  <circle cx="93" cy="539" r="4" fill="#46697a"/>
+  <text x="106" y="544" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#7d5f36" letter-spacing="1.2">10 CERTIFICACIONES</text>
+
+  <text x="292" y="544" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#59687a" letter-spacing="1.2">DISPONIBLE PARA PROYECTOS REMOTOS</text>
+
+  <text x="796" y="590" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#516074" letter-spacing="1.5">ANGEL HERRERA · 2026</text>
+</svg>
